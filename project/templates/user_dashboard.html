@@ -1,0 +1,30 @@
+{% extends "base.html" %} {% block content %}
+<div class="card">
+  <h2>Vote Now</h2>
+  {% if not active %}
+  <p class="muted">Election is not active. Please check back later.</p>
+  {% else %} {% if has_voted %}
+  <p>You have already voted.</p>
+  {% else %}
+  <div class="grid">
+    {% for c in candidates %}
+    <div class="candidate">
+      <h3>{{ c.name }}</h3>
+      <p>{{ c.position }}</p>
+      <button class="vote-btn" onclick="castVote({{ c.id }})">Vote</button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %} {% endif %}
+</div>
+
+<script>
+  async function castVote(candidateId) {
+    if (!confirm("Are you sure you want to vote?")) return;
+    const res = await fetch("/vote/" + candidateId, { method: "POST" });
+    const data = await res.json();
+    alert(data.message);
+    if (data.success) window.location.href = "";
+  }
+</script>
+{% endblock %}

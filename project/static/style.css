@@ -1,0 +1,56 @@
+body {
+  font-family: Inter, Arial, sans-serif;
+  background: #f7f9fc;
+  margin: 0;
+  color: #222;
+}
+.nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#0b5ed7;
+  color:white;
+  padding:12px 18px;
+}
+.nav a { color: white; text-decoration:none; margin-left:12px; }
+.page { padding: 24px; max-width: 1000px; margin: 24px auto; }
+
+.card {
+  background: white;
+  padding: 18px;
+  border-radius:8px;
+  box-shadow: 0 4px 12px rgba(11,78,135,0.06);
+}
+.half { max-width:420px; margin: 24px auto; }
+
+input, button {
+  padding:10px;
+  border-radius:6px;
+  border:1px solid #ddd;
+  font-size:14px;
+}
+input { width:100%; box-sizing:border-box; margin-bottom:10px; }
+
+button {
+  background:#0b5ed7;
+  color:white;
+  border:none;
+  cursor:pointer;
+  padding:10px 14px;
+  border-radius:6px;
+}
+button:hover { opacity:0.95; }
+
+.flash { padding:10px; margin-bottom: 12px; border-radius:6px; }
+.flash.success { background:#e6f4ea; color:#0b692b; }
+.flash.danger { background:#fdecea; color:#8b1a1a; }
+
+.grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px; }
+.candidate { padding:12px; border:1px solid #eee; border-radius:8px; text-align:center; }
+
+table { width:100%; border-collapse:collapse; margin-top:10px; }
+th, td { padding:8px 10px; border-bottom:1px solid #eee; text-align:left; }
+
+.inline-form { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.muted { color:#777; }
+.vote-btn { background:#198754; padding:8px 12px; color:white; border-radius:6px; border:none; cursor:pointer; }

@@ -1,0 +1,87 @@
+{% extends "base.html" %} {% block content %}
+<div class="card">
+  <h2>Admin Dashboard</h2>
+
+  <form action="/admin/add_candidate" method="post" class="inline-form">
+    <input name="name" placeholder="Candidate name" required />
+    <input name="position" placeholder="Position (optional)" />
+    <button type="submit">Add Candidate</button>
+  </form>
+
+  <form
+    action="/admin/toggle_election"
+    method="post"
+    class="inline-form"
+    style="margin-top: 10px"
+  >
+    <label
+      >Election Active: <input type="checkbox" name="election_active_checkbox"
+      id="election_check" {{ 'checked' if active else '' }} />
+    </label>
+    <input
+      type="hidden"
+      name="state"
+      id="state_field"
+      value="{{ 'true' if active else 'false' }}"
+    />
+    <button type="submit">Update</button>
+  </form>
+
+  <h3 style="margin-top: 20px">Candidates</h3>
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Position</th>
+      <th>Votes</th>
+      <th>Action</th>
+    </tr>
+    {% for c in candidates %}
+    <tr>
+      <td>{{ c.name }}</td>
+      <td>{{ c.position }}</td>
+      <td>{{ c.votes }}</td>
+      <td>
+        <form
+          action="/admin/delete_candidate/{{ c.id }}"
+          method="post"
+          style="display: inline"
+        >
+          <button type="submit" onclick="return confirm('Delete candidate?')">
+            Delete
+          </button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <h3 style="margin-top: 20px">Users</h3>
+  <table>
+    <tr>
+      <th>Username</th>
+      <th>Role</th>
+      <th>Has Voted</th>
+      <th>Created At</th>
+    </tr>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.username }}</td>
+      <td>{{ u.role }}</td>
+      <td>{{ 'Yes' if u.has_voted else 'No' }}</td>
+      <td>{{ u.created_at }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+<script>
+  document
+    .querySelector('.inline-form[action="/admin/toggle_election"]')
+    .addEventListener("submit", function (e) {
+      const cb = document.getElementById("election_check");
+      document.getElementById("state_field").value = cb.checked
+        ? "true"
+        : "false";
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %} {% block content %}
+<div class="card half">
+  <h2>Register</h2>
+  <form action="/register" method="post">
+    <input name="username" placeholder="Choose username" required />
+    <input name="password" type="password" placeholder="Password" required />
+    <button type="submit">Register</button>
+  </form>
+  <p>Already have an account? <a href="{{ url_for('index') }}">Login</a></p>
+</div>
+{% endblock %}
